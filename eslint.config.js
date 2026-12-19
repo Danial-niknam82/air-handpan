@@ -1,0 +1,41 @@
+export default [
+  {
+    ignores: ['dist/**', 'node_modules/**', 'public/**'],
+  },
+  {
+    files: ['**/*.js'],
+    languageOptions: {
+      ecmaVersion: 2024,
+      sourceType: 'module',
+      globals: {
+        AudioContext: 'readonly',
+        Event: 'readonly',
+        KeyboardEvent: 'readonly',
+        OfflineAudioContext: 'readonly',
+        MediaStream: 'readonly',
+        ResizeObserver: 'readonly',
+        CSS: 'readonly',
+        URL: 'readonly',
+        console: 'readonly',
+        document: 'readonly',
+        fetch: 'readonly',
+        localStorage: 'readonly',
+        navigator: 'readonly',
+        performance: 'readonly',
+        process: 'readonly',
+        requestAnimationFrame: 'readonly',
+        cancelAnimationFrame: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+        window: 'readonly',
+      },
+    },
+    rules: {
+      'no-undef': 'error',
+      'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      'no-console': ['warn', { allow: ['warn', 'error'] }],
+      eqeqeq: ['error', 'always'],
+      'prefer-const': 'error',
+    },
+  },
+];

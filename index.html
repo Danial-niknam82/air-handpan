@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Play a responsive 12-note D Minor handpan in your browser with mirrored webcam hand tracking, pointer, touch, or keyboard. On-device processing with authentic CC0 recordings."
+    />
+    <title>هنگ‌درام هوایی · Air Handpan</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand-group">
+          <h1 id="app-heading">هنگ‌درام هوایی</h1>
+          <p id="app-subtitle" class="subtitle">
+            گام ر مینور ۱۲ نتی · نواختن با دست مقابل دوربین، لمس، ماوس یا کیبورد
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <button
+            id="camera-btn"
+            type="button"
+            class="btn btn-primary"
+            aria-pressed="false"
+          >
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14" />
+              <rect x="3" y="6" width="12" height="12" rx="2.5" />
+            </svg>
+            <span id="camera-btn-text">روشن کردن دوربین</span>
+          </button>
+
+          <button
+            id="lang-btn"
+            type="button"
+            class="btn btn-secondary"
+            aria-label="تغییر زبان رابط کاربری به انگلیسی"
+          >
+            EN
+          </button>
+        </div>
+      </header>
+
+      <main class="app-main" id="main-content">
+        <div class="status-row">
+          <p id="status" class="status-text" role="status" aria-live="polite">
+            روی نت‌ها بزنید، از کلیدهای کیبورد استفاده کنید، یا دوربین را روشن کنید تا با ضربهٔ دست بنوازید.
+          </p>
+          <div class="status-badges">
+            <span id="active-note-badge" class="badge badge-active-note" hidden></span>
+            <span id="audio-badge" class="badge">صدای واقعی هنگ‌درام (CC0)</span>
+          </div>
+        </div>
+
+        <p id="error-banner" class="error-banner" role="alert" hidden></p>
+
+        <section class="stage" id="stage" aria-label="Handpan instrument stage">
+          <video id="video" class="stage-video" muted playsinline></video>
+          <div class="stage-scrim" aria-hidden="true"></div>
+
+          <div id="tracking-pill" class="tracking-pill" hidden aria-live="polite">
+            <span class="tracking-dot" aria-hidden="true"></span>
+            <span id="tracking-pill-text"></span>
+          </div>
+
+          <div id="drum" class="drum">
+            <img
+              id="drum-image"
+              class="drum-image"
+              src="./assets/handpan-instrument.webp"
+              width="900"
+              height="900"
+              decoding="async"
+              fetchpriority="high"
+              alt="تصویر نمای بالای هنگ‌درام برنزی دوازده نتی در گام ر مینور"
+            />
+            <div id="pads" class="pads-layer"></div>
+          </div>
+
+          <div id="fingers" class="fingers-layer" aria-hidden="true"></div>
+        </section>
+
+        <section class="controls-panel" aria-label="Instrument controls">
+          <div class="controls-grid">
+            <div class="control-field">
+              <div class="control-header">
+                <label id="sensitivity-label" for="sensitivity">حساسیت ضربه</label>
+                <span id="sensitivity-value" class="control-value">60% · متعادل</span>
+              </div>
+              <input
+                id="sensitivity"
+                type="range"
+                min="0"
+                max="100"
+                step="5"
+                value="60"
+                aria-describedby="sensitivity-hint"
+              />
+              <p id="sensitivity-hint" class="control-hint">
+                مقدار بالاتر ضربه‌های آرام‌تر را تشخیص می‌دهد
+              </p>
+            </div>
+
+            <div class="control-field">
+              <div class="control-header">
+                <label id="volume-label" for="volume">شدت صدا</label>
+              </div>
+              <div class="range-row">
+                <button
+                  id="mute-btn"
+                  type="button"
+                  class="btn btn-secondary mute-btn"
+                  aria-pressed="false"
+                  aria-label="قطع صدا"
+                >
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M11 5L6 9H3v6h3l5 4V5z" />
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                    <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+                  </svg>
+                </button>
+                <input id="volume" type="range" min="0" max="100" step="2" value="90" />
+              </div>
+            </div>
+
+            <label class="checkbox-field" for="show-keys">
+              <input id="show-keys" type="checkbox" checked />
+              <span id="show-keys-label">نمایش کلیدهای کیبورد</span>
+            </label>
+          </div>
+
+          <div class="privacy-bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z" />
+              <path d="M9.5 12l1.7 1.7L15 10" />
+            </svg>
+            <span id="privacy-note">
+              پردازش تصویر کاملاً روی دستگاه شما انجام می‌شود و هیچ ویدیویی ارسال نمی‌شود.
+            </span>
+          </div>
+        </section>
+
+        <details class="guide-details">
+          <summary id="guide-summary">راهنمای نواختن، کلیدهای کیبورد و منابع صدا</summary>
+          <div class="guide-grid">
+            <article class="guide-card">
+              <h2 id="guide-camera-title">نواختن با دوربین</h2>
+              <p id="guide-camera-body"></p>
+            </article>
+            <article class="guide-card">
+              <h2 id="guide-keyboard-title">نقشهٔ کیبورد</h2>
+              <p id="guide-keyboard-body"></p>
+            </article>
+            <article class="guide-card">
+              <h2 id="guide-credits-title">منابع صوتی و بصری</h2>
+              <p id="guide-credits-body"></p>
+            </article>
+          </div>
+        </details>
+      </main>
+
+      <footer class="app-footer">
+        <span id="footer-scale">گام D Minor · ۱۲ نت</span>
+        <span id="footer-privacy">پردازش محلی روی دستگاه</span>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

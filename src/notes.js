@@ -1,0 +1,166 @@
+/**
+ * 12-note D Minor (D Celtic / Kurd-style) handpan layout.
+ * Coordinates (x, y, size) are percentages of the circular instrument box,
+ * calibrated directly against public/assets/handpan-instrument.webp.
+ * Keyboard shortcuts use physical KeyboardEvent.code values so they work
+ * regardless of whether the OS keyboard is set to Persian or English.
+ */
+export const HANDPAN_NOTES = Object.freeze([
+  {
+    id: 'D3',
+    label: 'D3',
+    frequency: 146.83,
+    x: 50.0,
+    y: 61.0,
+    size: 18.0,
+    isDing: true,
+    code: 'KeyV',
+    altCodes: ['KeyB'],
+    keyLabel: 'V',
+  },
+  {
+    id: 'F3',
+    label: 'F3',
+    frequency: 174.61,
+    x: 38.2,
+    y: 39.0,
+    size: 13.8,
+    isDing: false,
+    code: 'KeyF',
+    altCodes: [],
+    keyLabel: 'F',
+  },
+  {
+    id: 'G3',
+    label: 'G3',
+    frequency: 196.0,
+    x: 61.8,
+    y: 39.0,
+    size: 13.8,
+    isDing: false,
+    code: 'KeyG',
+    altCodes: [],
+    keyLabel: 'G',
+  },
+  {
+    id: 'A3',
+    label: 'A3',
+    frequency: 220.0,
+    x: 30.4,
+    y: 79.4,
+    size: 13.8,
+    isDing: false,
+    code: 'KeyX',
+    altCodes: [],
+    keyLabel: 'X',
+  },
+  {
+    id: 'C4',
+    label: 'C4',
+    frequency: 261.63,
+    x: 69.6,
+    y: 79.4,
+    size: 13.8,
+    isDing: false,
+    code: 'KeyN',
+    altCodes: [],
+    keyLabel: 'N',
+  },
+  {
+    id: 'D4',
+    label: 'D4',
+    frequency: 293.66,
+    x: 17.4,
+    y: 62.8,
+    size: 13.8,
+    isDing: false,
+    code: 'KeyS',
+    altCodes: [],
+    keyLabel: 'S',
+  },
+  {
+    id: 'E4',
+    label: 'E4',
+    frequency: 329.63,
+    x: 82.6,
+    y: 62.8,
+    size: 13.8,
+    isDing: false,
+    code: 'KeyJ',
+    altCodes: [],
+    keyLabel: 'J',
+  },
+  {
+    id: 'F4',
+    label: 'F4',
+    frequency: 349.23,
+    x: 16.0,
+    y: 40.9,
+    size: 13.8,
+    isDing: false,
+    code: 'KeyD',
+    altCodes: [],
+    keyLabel: 'D',
+  },
+  {
+    id: 'G4',
+    label: 'G4',
+    frequency: 392.0,
+    x: 84.0,
+    y: 40.9,
+    size: 13.8,
+    isDing: false,
+    code: 'KeyH',
+    altCodes: [],
+    keyLabel: 'H',
+  },
+  {
+    id: 'A4',
+    label: 'A4',
+    frequency: 440.0,
+    x: 28.2,
+    y: 22.8,
+    size: 13.8,
+    isDing: false,
+    code: 'KeyR',
+    altCodes: [],
+    keyLabel: 'R',
+  },
+  {
+    id: 'C5',
+    label: 'C5',
+    frequency: 523.25,
+    x: 71.8,
+    y: 22.8,
+    size: 13.8,
+    isDing: false,
+    code: 'KeyY',
+    altCodes: [],
+    keyLabel: 'Y',
+  },
+  {
+    id: 'D5',
+    label: 'D5',
+    frequency: 587.33,
+    x: 50.0,
+    y: 15.8,
+    size: 14.5,
+    isDing: false,
+    code: 'KeyT',
+    altCodes: [],
+    keyLabel: 'T',
+  },
+]);
+
+/**
+ * Lookup table from KeyboardEvent.code to note index in HANDPAN_NOTES.
+ */
+export const KEY_CODE_TO_NOTE_INDEX = Object.freeze(
+  HANDPAN_NOTES.reduce((map, note, index) => {
+    map[note.code] = index;
+    for (const alt of note.altCodes) {
+      map[alt] = index;
+    }
+    return map;
+  }, {}),
+);

@@ -1,0 +1,18 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.vite/
+
+# Local prototype / unverified user media (kept out of public repository)
+handpan.png
+*.local.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+.env
+.env.*

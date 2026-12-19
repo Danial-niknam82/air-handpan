@@ -1,0 +1,23 @@
+{
+  "name": "air-handpan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Responsive bilingual (Persian RTL / English) browser handpan instrument played with webcam hand strikes, pointer, touch, or keyboard.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint src vite.config.js eslint.config.js"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.5.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.0",
+    "happy-dom": "^20.0.0",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.0"
+  }
+}
